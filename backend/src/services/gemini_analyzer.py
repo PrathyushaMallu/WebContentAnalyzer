@@ -33,6 +33,11 @@ class GeminiAnalyzer:
         try:
             response = self.model.generate_content(prompt)
             
+            # Check for prompt feedback and blocked responses
+            if response.prompt_feedback and response.prompt_feedback.block_reason:
+                logging.error(f"Prompt was blocked by Gemini: {response.prompt_feedback.block_reason}")
+                return {"error": f"AI analysis failed because the content was blocked: {response.prompt_feedback.block_reason}"}
+
             if not response.parts:
                 logging.warning("Gemini response did not contain any parts.")
                 return {"error": "AI analysis returned no data."}

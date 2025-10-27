@@ -2,7 +2,7 @@ import requests
 import logging
 
 class ApiClient:
-    def __init__(self, base_url="http://localhost:8000/api"):
+    def __init__(self, base_url="http://localhost:8080/api"):
         self.base_url = base_url
         self.analyze_endpoint = f"{self.base_url}/analyze"
         logging.info(f"API Client initialized for base URL: {self.base_url}")
